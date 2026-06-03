@@ -1,0 +1,13 @@
+name: Manual Test
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why this run was triggered
+        required: false
+        default: capability test
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Manual dispatch works. reason=${{ github.event.inputs.reason }}"
